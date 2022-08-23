@@ -1,5 +1,5 @@
 # Behavior
-All channels in the LSynth chip operate by an internal period, which increases in accordance to frequency and samplerate, looping around a range of 0 to 1. This period is consistent across all commands except for the SetPhase.
+All channels in the LSynth chip operate by an internal period, which increases in accordance to frequency and samplerate, looping around a range of 0 to 1. This period is consistent across all commands except for SetPhase.
 ## Commands
 Each channel contains some data about its current state, which can be affected by commands.
 | Command           | Behavior|
