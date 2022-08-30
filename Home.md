@@ -1,5 +1,7 @@
 # Behavior
 All channels in the LSynth chip operate by an internal period, which increases in accordance to frequency and samplerate, looping around a range of 0 to 1. This period is consistent across all commands except for SetPhase.
+
+All final samples are between -1.0 and 1.0, with any samples exceeding this number clipped down to this range.
 ## Commands
 Each channel contains some data about its current state, which can be affected by commands. Both the amplitude and and panning have volume ramping with their normal commands, which is tracked separately from their respective slides.
 | Command           | Behavior|
@@ -18,4 +20,6 @@ Each channel contains some data about its current state, which can be affected b
 ## Custom waveforms
 While the Custom waveform is selected for a given channel, it will sample the internally stored array. One complete period is the entirety of the array, so that the frequency is accurate. There is no interpolation between samples, and each will be given equal time starting from period 0 up until period 1.
 ## Noise
-The noise waveform is brownian, adding a random number to the current sample once every time a looping period is completed. It is not interpolated. It will tend towards 0 automatically every time a new random sample is generated in order to prevent wandering. This should have a minimal effect on the sound quality. Noise will tend to need much higher frequencies than other waveforms, as the perceptual pitch is much lower.
+The noise waveform is brownian, adding a random number to the current sample once every time a looping period is completed. It is not interpolated. This should have a minimal effect on the sound quality. Noise will tend to need much higher frequencies than other waveforms, as the perceptual pitch is much lower.
+
+The brownian noise will trend towards 0 automatically every time a new random sample is generated in order to prevent wandering. If wandering gets too excessive, noise will be clipped to the max/min of the channel's amplitude.
